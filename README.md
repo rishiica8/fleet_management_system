@@ -1,41 +1,95 @@
-### Fleet Management
+# Fleet Management System
 
-Fleet Management System
+A custom Fleet Management application built using the Frappe Framework.
 
-### Installation
+## Features
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+- Vehicle management
+- Driver management
+- Trip management
+- Vehicle and Driver relationships through Link fields
+- Unique vehicle registration numbers
+- Unique driving license numbers
+- Driver license expiry validation
+- Vehicle availability validation
+- Prevention of overlapping vehicle assignments
+- Prevention of overlapping driver assignments
+- Vehicle trip history custom button
+- REST API support
+
+## DocTypes
+
+### Vehicle
+Stores vehicle information, registration number, type, capacity and status.
+
+### Driver
+Stores driver details, contact number, license number, expiry date and status.
+
+### Trip
+Stores journey details and links each trip to one Vehicle and one Driver.
+
+## Relationships
+
+- Vehicle → Trip (one-to-many over time)
+- Driver → Trip (one-to-many over time)
+- Trip → Vehicle (Link)
+- Trip → Driver (Link)
+
+## Backend Logic
+
+The Trip controller validates:
+- Start and end dates
+- Driver active status
+- Driver license expiry
+- Vehicle operational status
+- Overlapping trips for vehicles
+- Overlapping trips for drivers
+
+## Custom API
+
+**Get vehicle trip history**
+
+`GET /api/method/fleet_management.fleet_management.doctype.trip.trip.get_vehicle_trip_summary?vehicle=VEHICLE_RECORD_NAME`
+
+## REST API
+
+| Operation | Method | Endpoint |
+|---|---|---|
+| List vehicles | GET | `/api/resource/Vehicle` |
+| Create vehicle | POST | `/api/resource/Vehicle` |
+| Read vehicle | GET | `/api/resource/Vehicle/{name}` |
+| Update vehicle | PUT | `/api/resource/Vehicle/{name}` |
+| Delete vehicle | DELETE | `/api/resource/Vehicle/{name}` |
+| List drivers | GET | `/api/resource/Driver` |
+| List trips | GET | `/api/resource/Trip` |
+
+The same standard resource endpoints support CRUD for Driver and Trip.
+
+## Authentication
+
+Use Frappe API key and secret token authentication.
+
+`Authorization: token API_KEY:API_SECRET`
+
+Never commit actual credentials to the repository.
+
+## Installation
 
 ```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch develop
-bench install-app fleet_management
+bench get-app https://github.com/YOUR_USERNAME/fleet_management.git
+bench --site your-site.localhost install-app fleet_management
 ```
 
-### Contributing
+## Screenshots and Demo
 
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+See the `docs/screenshots/` directory for application screenshots.
 
-```bash
-cd apps/fleet_management
-pre-commit install
-```
+Demo video: Add your demo video link here.
 
-Pre-commit is configured to use the following tools for checking and formatting your code:
+## Technology Stack
 
-- ruff
-- eslint
-- prettier
-- pyupgrade
-
-### CI
-
-This app can use GitHub Actions for CI. The following workflows are configured:
-
-- CI: Installs this app and runs unit tests on every push to `develop` branch.
-- Linters: Runs [Frappe Semgrep Rules](https://github.com/frappe/semgrep-rules) and [pip-audit](https://pypi.org/project/pip-audit/) on every pull request.
-
-
-### License
-
-mit
+- Frappe Framework v15
+- Python
+- JavaScript
+- MariaDB
+- REST API
